@@ -37,8 +37,15 @@ fn sign_bits(raw: u64, width: i64) -> u64 {
 }
 
 fn be(src: u8[:], at: i64, n: i64) -> u64 {
+    assert(at >= 0);
+    assert(n >= 0);
+    assert(at + n <= src.len);
     var raw: u64 = 0;
-    for i in 0..n { raw = (raw << 8) | src[at + i]; }
+    for i in 0..n {
+        assert(at + i >= 0);
+        assert(at + i < src.len);
+        raw = (raw << 8) | src[at + i];
+    }
     return raw;
 }
 
